@@ -124,22 +124,6 @@
     name: tor
   when: bitcoin_use_tor
 
-- name: Ensuring bitcoind will continue to listen for connections
-  ansible.builtin.lineinfile:
-    dest: /etc/bitcoin/main/bitcoin.conf
-    regexp: ^listen=.*
-    line: listen=1
-  notify: Bitcoind | Ensure bitcoind systemd unit is restarted
-  when: bitcoin_use_tor
-
-- name: Setting up outbound connections to use tor
-  ansible.builtin.lineinfile:
-    dest: /etc/bitcoin/main/bitcoin.conf
-    regexp: ^proxy=.*
-    line: proxy=127.0.0.1:9050
-  notify: Bitcoind | Ensure bitcoind systemd unit is restarted
-  when: bitcoin_use_tor
-
 - name: Configuring tor to allow programmatically create tor hidden services
   ansible.builtin.lineinfile:
     dest: /etc/tor/torrc

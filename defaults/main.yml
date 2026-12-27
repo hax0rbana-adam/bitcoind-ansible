@@ -26,6 +26,9 @@ bitcoin_network: main
 bitcoin_bind: 127.0.0.1
 bitcoin_config_extra:
   - txindex=1
+bitcoin_config_main_extra:
+  - "{{ 'listen=1' if bitcoin_use_tor }}"
+  - "{{ 'proxy=127.0.0.1:9050' if bitcoin_use_tor }}"
 
 # Bitcoin RPC server auth data. These default values are not
 # recommended, and you should use your own ones. You are going

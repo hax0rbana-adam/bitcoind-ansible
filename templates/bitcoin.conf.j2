@@ -20,3 +20,8 @@ rpcbind={{ bitcoin_rpc_bind }}
 rpcallowip={{ bitcoin_rpc_allow_ip }}
 rpcuser={{ bitcoin_rpc_user }}
 rpcpassword={{ bitcoin_rpc_password }}
+{% if bitcoin_config_main_extra %}
+{% for line in bitcoin_config_main_extra %}
+{{ line }}
+{% endfor %}
+{% endif %}
